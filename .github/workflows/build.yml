@@ -1,3 +1,4 @@
+
 name: Build MOVIES Android APK
 
 on:
@@ -49,9 +50,7 @@ jobs:
           fi
 
           cp -a "$PROJECT_DIR/." android-project/
-
           echo "Android project successfully detected."
-          ls -la android-project
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -62,12 +61,9 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
           packages: ''
-
-      - name: Accept Android SDK licenses
-        shell: bash
-        run: |
-          yes | sdkmanager --licenses
 
       - name: Install required Android SDK packages
         run: |
